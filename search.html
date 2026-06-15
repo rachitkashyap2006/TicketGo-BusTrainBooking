@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results - TicketGo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =================== NAVBAR =================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo"><i class="fa-solid fa-ticket"></i> TicketGo</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Buses</a>
+        <a href="index.html#routes">Popular Routes</a>
+        <a href="index.html#features">Why Us</a>
+        <a href="confirmation.html">My Booking</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== PAGE HEADER =================== -->
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="fa-solid fa-magnifying-glass"></i> Available Buses & Trains</h1>
+      <p id="routeSummary">Loading your search...</p>
+    </div>
+  </section>
+
+  <!-- =================== STEP PROGRESS =================== -->
+  <div class="container" style="margin-top:24px;">
+    <div class="steps">
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Search</div>
+      <div class="step active"><span class="num">2</span> Select Trip</div>
+      <div class="step"><span class="num">3</span> Choose Seats</div>
+      <div class="step"><span class="num">4</span> Passenger Info</div>
+      <div class="step"><span class="num">5</span> Payment</div>
+    </div>
+  </div>
+
+  <!-- =================== RESULTS LAYOUT =================== -->
+  <div class="container page-wrap">
+    <div class="results-layout">
+
+      <!-- ============ FILTERS SIDEBAR ============ -->
+      <aside class="filters-card">
+        <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+
+        <div class="filter-group">
+          <h4>Travel Type</h4>
+          <label class="filter-option">
+            <input type="checkbox" class="filter-type" value="Bus" checked> Bus
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" class="filter-type" value="Train" checked> Train
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Max Price: <span id="priceRangeValue">₹2000</span></h4>
+          <input type="range" id="priceRange" min="500" max="2000" step="50" value="2000" style="width:100%; accent-color: var(--primary);">
+        </div>
+
+        <div class="filter-group">
+          <h4>Departure Time</h4>
+          <label class="filter-option"><input type="checkbox"> Morning (6AM - 12PM)</label>
+          <label class="filter-option"><input type="checkbox"> Afternoon (12PM - 6PM)</label>
+          <label class="filter-option"><input type="checkbox"> Evening (6PM - 12AM)</label>
+          <label class="filter-option"><input type="checkbox"> Night (12AM - 6AM)</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Amenities</h4>
+          <label class="filter-option"><input type="checkbox"> WiFi</label>
+          <label class="filter-option"><input type="checkbox"> Charging Point</label>
+          <label class="filter-option"><input type="checkbox"> Live Tracking</label>
+        </div>
+      </aside>
+
+      <!-- ============ RESULTS LIST ============ -->
+      <main>
+        <div class="results-count">
+          <h2><span id="resultCount">0</span> Buses/Trains Found</h2>
+          <select class="sort-select" id="sortSelect">
+            <option value="default">Sort by: Recommended</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Rating: High to Low</option>
+            <option value="duration">Duration</option>
+          </select>
+        </div>
+
+        <div class="results-list" id="resultsList">
+          <!-- Cards injected by JS -->
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

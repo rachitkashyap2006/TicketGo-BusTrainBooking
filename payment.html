@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - TicketGo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =================== NAVBAR =================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo"><i class="fa-solid fa-ticket"></i> TicketGo</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Buses</a>
+        <a href="index.html#routes">Popular Routes</a>
+        <a href="index.html#features">Why Us</a>
+        <a href="confirmation.html">My Booking</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== PAGE HEADER =================== -->
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="fa-solid fa-credit-card"></i> Payment</h1>
+      <p>Choose your preferred payment method to confirm your booking.</p>
+    </div>
+  </section>
+
+  <!-- =================== STEP PROGRESS =================== -->
+  <div class="container" style="margin-top:24px;">
+    <div class="steps">
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Search</div>
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Select Trip</div>
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Choose Seats</div>
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Passenger Info</div>
+      <div class="step active"><span class="num">5</span> Payment</div>
+    </div>
+  </div>
+
+  <!-- =================== PAYMENT LAYOUT =================== -->
+  <div class="container page-wrap">
+    <div class="layout-2col">
+
+      <!-- ============ PAYMENT METHODS ============ -->
+      <div class="form-card">
+        <h2><i class="fa-solid fa-wallet"></i> Choose Payment Method</h2>
+        <p class="sub">All transactions are secured with 256-bit encryption. (This is a demo - no real payment is processed.)</p>
+
+        <div class="payment-methods" id="paymentMethods">
+          <div class="payment-method active" data-method="upi">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <div>
+              <h4>UPI</h4>
+              <p>Pay using Google Pay, PhonePe, Paytm</p>
+            </div>
+          </div>
+          <div class="payment-method" data-method="card">
+            <i class="fa-solid fa-credit-card"></i>
+            <div>
+              <h4>Credit Card</h4>
+              <p>Visa, Mastercard, RuPay</p>
+            </div>
+          </div>
+          <div class="payment-method" data-method="debit">
+            <i class="fa-solid fa-credit-card"></i>
+            <div>
+              <h4>Debit Card</h4>
+              <p>All major banks supported</p>
+            </div>
+          </div>
+          <div class="payment-method" data-method="netbanking">
+            <i class="fa-solid fa-building-columns"></i>
+            <div>
+              <h4>Net Banking</h4>
+              <p>All major banks supported</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI Form -->
+        <div class="payment-form-extra active" id="extra-upi">
+          <div class="field">
+            <label>Enter UPI ID</label>
+            <input type="text" id="upiId" placeholder="yourname@upi">
+          </div>
+        </div>
+
+        <!-- Credit Card Form -->
+        <div class="payment-form-extra" id="extra-card">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Card Number</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+            <div class="field full">
+              <label>Name on Card</label>
+              <input type="text" id="cardName" placeholder="John Doe">
+            </div>
+            <div class="field">
+              <label>Expiry Date</label>
+              <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="field">
+              <label>CVV</label>
+              <input type="password" id="cardCvv" placeholder="123" maxlength="4">
+            </div>
+          </div>
+        </div>
+
+        <!-- Debit Card Form -->
+        <div class="payment-form-extra" id="extra-debit">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Debit Card Number</label>
+              <input type="text" id="debitCardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+            <div class="field">
+              <label>Expiry Date</label>
+              <input type="text" id="debitCardExpiry" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="field">
+              <label>PIN</label>
+              <input type="password" id="debitCardPin" placeholder="****" maxlength="4">
+            </div>
+          </div>
+        </div>
+
+        <!-- Net Banking Form -->
+        <div class="payment-form-extra" id="extra-netbanking">
+          <div class="field">
+            <label>Select Your Bank</label>
+            <select id="bankSelect">
+              <option value="">-- Select Bank --</option>
+              <option value="sbi">State Bank of India</option>
+              <option value="hdfc">HDFC Bank</option>
+              <option value="icici">ICICI Bank</option>
+              <option value="axis">Axis Bank</option>
+              <option value="kotak">Kotak Mahindra Bank</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="payBtn" style="margin-top:24px;">
+          <i class="fa-solid fa-lock"></i> Pay Now
+        </button>
+      </div>
+
+      <!-- ============ BOOKING SUMMARY ============ -->
+      <aside class="summary-card">
+        <h3><i class="fa-solid fa-receipt"></i> Booking Summary</h3>
+
+        <div class="summary-row">
+          <span>Route</span>
+          <span id="summaryRoute">-</span>
+        </div>
+        <div class="summary-row">
+          <span>Operator</span>
+          <span id="summaryOperator">-</span>
+        </div>
+        <div class="summary-row">
+          <span>Seat(s)</span>
+          <span id="summarySeats">-</span>
+        </div>
+        <div class="summary-row">
+          <span>Base Fare</span>
+          <span id="summaryBase">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Taxes & Fees</span>
+          <span id="summaryTax">₹0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Payable</span>
+          <span id="summaryTotal">₹0</span>
+        </div>
+
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">
+          <i class="fa-solid fa-shield-halved"></i> Your payment information is safe and encrypted.
+        </p>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- =================== PAYMENT SUCCESS MODAL =================== -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="fa-solid fa-check"></i></div>
+      <h3>Payment Successful!</h3>
+      <p>Your booking has been confirmed. Your e-ticket is ready to view and download.</p>
+      <button class="btn btn-primary btn-block" id="viewTicketBtn">
+        <i class="fa-solid fa-ticket"></i> View My Ticket
+      </button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Details - TicketGo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =================== NAVBAR =================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo"><i class="fa-solid fa-ticket"></i> TicketGo</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Buses</a>
+        <a href="index.html#routes">Popular Routes</a>
+        <a href="index.html#features">Why Us</a>
+        <a href="confirmation.html">My Booking</a>
+      </nav>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== PAGE HEADER =================== -->
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="fa-solid fa-id-card"></i> Passenger Details</h1>
+      <p>Please fill in accurate information as per government ID proof.</p>
+    </div>
+  </section>
+
+  <!-- =================== STEP PROGRESS =================== -->
+  <div class="container" style="margin-top:24px;">
+    <div class="steps">
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Search</div>
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Select Trip</div>
+      <div class="step done"><span class="num"><i class="fa-solid fa-check"></i></span> Choose Seats</div>
+      <div class="step active"><span class="num">4</span> Passenger Info</div>
+      <div class="step"><span class="num">5</span> Payment</div>
+    </div>
+  </div>
+
+  <!-- =================== PASSENGER FORM =================== -->
+  <div class="container page-wrap">
+    <div class="form-card" style="max-width:800px; margin:0 auto;">
+      <h2><i class="fa-solid fa-users"></i> Traveller Information</h2>
+      <p class="sub">Enter details for each passenger exactly as they appear on a valid photo ID.</p>
+
+      <form id="passengerForm">
+        <!-- Passenger blocks injected dynamically based on selected seats -->
+        <div id="passengerFields"></div>
+
+        <!-- Contact Details (shared for all passengers) -->
+        <div class="passenger-block">
+          <h4><i class="fa-solid fa-address-book"></i> Contact Information</h4>
+          <div class="form-grid">
+            <div class="field">
+              <label>Mobile Number</label>
+              <input type="tel" name="mobile" placeholder="10-digit mobile number" maxlength="10" required>
+              <span class="error-msg"></span>
+            </div>
+            <div class="field">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="you@example.com" required>
+              <span class="error-msg"></span>
+            </div>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">
+            <i class="fa-solid fa-circle-info"></i> Ticket details & confirmation will be sent to this mobile number and email.
+          </p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Proceed to Payment <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

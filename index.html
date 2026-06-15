@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TicketGo - Bus & Train Ticket Booking</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =================== NAVBAR =================== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="logo"><i class="fa-solid fa-ticket"></i> TicketGo</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="search.html">Search Buses</a>
+        <a href="#routes">Popular Routes</a>
+        <a href="#features">Why Us</a>
+        <a href="confirmation.html">My Booking</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:14px;">
+        <!-- Theme toggle button (dark/light) -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <!-- Mobile hamburger menu -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================== HERO SECTION =================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Book Bus & Train Tickets Instantly</h1>
+      <p>India's most trusted platform for hassle-free bus and train reservations.</p>
+      <div class="hero-badges">
+        <div><i class="fa-solid fa-shield-halved"></i> 100% Secure Payments</div>
+        <div><i class="fa-solid fa-clock"></i> 24/7 Customer Support</div>
+        <div><i class="fa-solid fa-tags"></i> Best Price Guarantee</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SEARCH FORM (Glassmorphism Card) =================== -->
+  <div class="container">
+    <div class="search-card">
+      <!-- Tabs to switch between Bus / Train (visual only - both share same search) -->
+      <div class="search-tabs">
+        <button type="button" class="search-tab active" data-tab="bus"><i class="fa-solid fa-bus"></i> Bus</button>
+        <button type="button" class="search-tab" data-tab="train"><i class="fa-solid fa-train"></i> Train</button>
+      </div>
+
+      <form class="search-form" id="searchForm">
+        <!-- FROM CITY -->
+        <div class="form-group">
+          <label for="fromCity">From City</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-location-dot"></i>
+            <select id="fromCity" required>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- TO CITY -->
+        <div class="form-group">
+          <label for="toCity">To City</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-location-dot"></i>
+            <select id="toCity" required>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+            </select>
+          </div>
+          <!-- Swap From/To button -->
+          <button type="button" class="swap-btn" id="swapBtn" title="Swap cities">
+            <i class="fa-solid fa-right-left"></i>
+          </button>
+        </div>
+
+        <!-- JOURNEY DATE -->
+        <div class="form-group">
+          <label for="journeyDate">Journey Date</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-calendar-days"></i>
+            <input type="date" id="journeyDate" required>
+          </div>
+        </div>
+
+        <!-- PASSENGER COUNT -->
+        <div class="form-group">
+          <label for="passengerCount">Passengers</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-user-group"></i>
+            <select id="passengerCount">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5 Passengers</option>
+              <option value="6">6 Passengers</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SEARCH BUTTON -->
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================== FEATURES SECTION =================== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose TicketGo?</h2>
+        <p>Travel smarter with features designed for your comfort and convenience.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Instant Booking</h3>
+          <p>Book your tickets in under a minute with our streamlined checkout process.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+          <h3>Best Price Guarantee</h3>
+          <p>We offer the most competitive prices with zero hidden charges.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>24/7 Support</h3>
+          <p>Our dedicated support team is available round the clock to assist you.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+          <h3>Easy Cancellation</h3>
+          <p>Cancel or reschedule your tickets with minimal hassle and quick refunds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== POPULAR ROUTES =================== -->
+  <section class="features" id="routes">
+    <div class="container">
+      <div class="section-title">
+        <h2>Popular Routes</h2>
+        <p>Most booked bus and train routes across India.</p>
+      </div>
+      <div class="routes-grid">
+        <div class="route-card">
+          <div class="route-img"><i class="fa-solid fa-bus"></i><span>Starting ₹750</span></div>
+          <div class="route-info">
+            <h4><i class="fa-solid fa-location-dot"></i> Bengaluru → Mumbai</h4>
+            <p>120+ buses daily &bull; AC / Non-AC Sleeper</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <div class="route-img"><i class="fa-solid fa-train"></i><span>Starting ₹1,180</span></div>
+          <div class="route-info">
+            <h4><i class="fa-solid fa-location-dot"></i> Delhi → Mumbai</h4>
+            <p>40+ trains daily &bull; AC 2-Tier / 3-Tier</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <div class="route-img"><i class="fa-solid fa-bus"></i><span>Starting ₹850</span></div>
+          <div class="route-info">
+            <h4><i class="fa-solid fa-location-dot"></i> Chennai → Hyderabad</h4>
+            <p>90+ buses daily &bull; AC Sleeper / Seater</p>
+          </div>
+        </div>
+        <div class="route-card">
+          <div class="route-img"><i class="fa-solid fa-train"></i><span>Starting ₹999</span></div>
+          <div class="route-info">
+            <h4><i class="fa-solid fa-location-dot"></i> Pune → Bengaluru</h4>
+            <p>25+ trains daily &bull; Sleeper / AC Chair Car</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="logo"><i class="fa-solid fa-ticket"></i> TicketGo</h3>
+          <p>Your trusted partner for bus and train ticket bookings across India. Travel safe, travel smart.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="#">Blog</a>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <a href="#">Help Center</a>
+          <a href="#">Cancellation Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fa-solid fa-envelope"></i> support@ticketgo.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> Bengaluru, India</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2025 TicketGo. All rights reserved. | Built for educational purposes.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
